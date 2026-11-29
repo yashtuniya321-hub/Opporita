@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppProvider } from '@/contexts/AppContext';
 import { AppShell } from '@/components/layout/AppShell';
 import { ProtectedRoute } from '@/components/layout/ProtectedRoute';
@@ -17,8 +17,6 @@ import { AssistantPage } from '@/pages/AssistantPage';
 import { ResumePage } from '@/pages/ResumePage';
 import { MentorshipPage } from '@/pages/MentorshipPage';
 import { ImpactPage } from '@/pages/ImpactPage';
-import { InstitutionPage } from '@/pages/InstitutionPage';
-import { AdminPage } from '@/pages/AdminPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 
 function WorkspaceRoute({
@@ -38,7 +36,7 @@ function WorkspaceRoute({
 export function App() {
   return (
     <AppProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/auth" element={<AuthPage />} />
@@ -140,22 +138,6 @@ export function App() {
             }
           />
           <Route
-            path="/institution"
-            element={
-              <WorkspaceRoute allowedRoles={['institution', 'admin']}>
-                <InstitutionPage />
-              </WorkspaceRoute>
-            }
-          />
-          <Route
-            path="/admin"
-            element={
-              <WorkspaceRoute allowedRoles={['admin']}>
-                <AdminPage />
-              </WorkspaceRoute>
-            }
-          />
-          <Route
             path="/settings"
             element={
               <WorkspaceRoute>
@@ -164,9 +146,10 @@ export function App() {
             }
           />
 
+          {/* Catch-all redirect to Home */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </BrowserRouter>
+      </HashRouter>
     </AppProvider>
   );
 }

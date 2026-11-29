@@ -4,7 +4,6 @@ import {
   Bell,
   BookOpen,
   Bot,
-  Building2,
   Compass,
   Contrast,
   FileText,
@@ -12,17 +11,13 @@ import {
   HeartHandshake,
   KanbanSquare,
   LayoutDashboard,
-  LogOut,
   Menu,
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
-  RotateCcw,
   ScanLine,
   Search,
   Settings,
-  ShieldCheck,
-  Sparkles,
   Sun,
   TrendingUp,
   Users,
@@ -36,14 +31,10 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { OpportiaLogo } from '@/components/shared/OpportiaLogo';
-import type { AppRole, SupportedLanguage } from '@/types/domain';
+import type { SupportedLanguage } from '@/types/domain';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const {
-    demoMode,
-    activeRole,
-    setDemoRole,
-    resetDemoState,
     language,
     setLanguage,
     darkMode,
@@ -54,7 +45,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setLowBandwidth,
     notifications,
     markNotificationRead,
-    signOut,
     toasts,
     dismissToast,
   } = useApp();
@@ -92,12 +82,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     { to: '/resume', label: t(language, 'navResume'), icon: FileText },
     { to: '/mentorship', label: t(language, 'navMentorship'), icon: Users },
     { to: '/impact', label: t(language, 'navImpact'), icon: TrendingUp },
-    ...(activeRole === 'institution' || activeRole === 'admin' || demoMode
-      ? [{ to: '/institution', label: t(language, 'navInstitution'), icon: Building2 }]
-      : []),
-    ...(activeRole === 'admin' || demoMode
-      ? [{ to: '/admin', label: t(language, 'navAdmin'), icon: ShieldCheck }]
-      : []),
     { to: '/settings', label: t(language, 'navSettings'), icon: Settings },
   ];
 
@@ -117,40 +101,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         Skip to main content
       </a>
-
-      {/* Demo Mode Banner */}
-      {demoMode && (
-        <div className="no-print border-b border-amber-300/60 bg-amber-50 px-4 py-2 text-xs text-amber-950 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-100">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 font-medium">
-              <Sparkles className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300" />
-              <span>{t(language, 'demoBadge')}</span>
-              <span className="hidden sm:inline text-amber-800/80 dark:text-amber-200/80">
-                — Data stored locally in browser; separate from Supabase production records.
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <label htmlFor="demo-role-select" className="text-[11px] font-semibold uppercase tracking-wide">
-                View as:
-              </label>
-              <select
-                id="demo-role-select"
-                value={activeRole}
-                onChange={(e) => setDemoRole(e.target.value as AppRole)}
-                className="rounded border border-amber-400/60 bg-white px-2 py-0.5 text-xs font-medium text-slate-900 dark:bg-slate-900 dark:text-slate-100"
-              >
-                <option value="student">Student</option>
-                <option value="mentor">Mentor</option>
-                <option value="institution">Institution</option>
-                <option value="admin">Administrator</option>
-              </select>
-              <Button size="sm" variant="outline" onClick={resetDemoState} className="h-6 px-2 text-xs">
-                <RotateCcw className="h-3 w-3" /> Reset Demo
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
 
       <div className="flex flex-1">
         {/* Desktop Sidebar */}
@@ -215,38 +165,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </svg>
                 <div className="relative z-10 space-y-2">
                   <div className="text-sm font-semibold leading-snug text-foreground">
-                    Unlock your next opportunity
+                    Student Workspace
                   </div>
                   <p className="text-[11px] leading-relaxed text-muted-foreground">
-                    Complete your profile to get personalized matches.
+                    Stored privately in your browser.
                   </p>
                   <Button
                     size="sm"
                     className="w-full rounded-full bg-[#25104F] text-white hover:bg-[#5B21B6] text-xs h-8"
                     onClick={() => navigate('/settings')}
                   >
-                    Complete Profile →
+                    Profile &amp; Settings →
                   </Button>
                 </div>
               </div>
             )}
-
-            <Button
-              variant="ghost"
-              size="sm"
-              title={sidebarCollapsed ? t(language, 'signOut') : undefined}
-              className={cn(
-                'w-full text-muted-foreground rounded-full',
-                sidebarCollapsed ? 'justify-center px-2' : 'justify-start'
-              )}
-              onClick={async () => {
-                await signOut();
-                navigate('/');
-              }}
-            >
-              <LogOut className="h-4 w-4" />
-              {!sidebarCollapsed && t(language, 'signOut')}
-            </Button>
           </div>
         </aside>
 
@@ -449,18 +382,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 );
               })}
             </nav>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={async () => {
-                setMobileMenuOpen(false);
-                await signOut();
-                navigate('/');
-              }}
-            >
-              <LogOut className="h-4 w-4" />
-              {t(language, 'signOut')}
-            </Button>
           </div>
         </div>
       )}

@@ -20,7 +20,6 @@ import { evaluateOpportunityTrust } from '@/lib/engines/trustChecker';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 import { VerificationBadge } from '@/components/shared/StatusBadges';
 import { TiltCard } from '@/components/fx/InteractiveFX';
 import type { EligibilityClassification, OpportunityCategory, VerificationStatus } from '@/types/domain';
@@ -399,7 +398,6 @@ export function OpportunitiesPage() {
                         {opp.category.replace('_', ' ')}
                       </span>
                       <VerificationBadge status={opp.verificationStatus} />
-                      {opp.isDemo && <Badge variant="muted">Demo</Badge>}
                     </div>
                     <Link
                       to={`/opportunities/${opp.id}`}

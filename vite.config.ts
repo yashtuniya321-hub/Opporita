@@ -86,6 +86,7 @@ function localApiMiddlewarePlugin(): Plugin {
 }
 
 export default defineConfig({
+  base: './',
   plugins: [react(), localApiMiddlewarePlugin()],
   resolve: {
     alias: {

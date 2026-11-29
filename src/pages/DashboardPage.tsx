@@ -32,7 +32,6 @@ export function DashboardPage() {
     applications,
     roadmaps,
     notifications,
-    demoMode,
   } = useApp();
   const navigate = useNavigate();
 
@@ -81,7 +80,6 @@ export function DashboardPage() {
             <h1 className="text-2xl font-bold tracking-tight">
               {t(language, 'welcomeBack')}, {student.fullName || 'Student'}
             </h1>
-            {demoMode && <Badge variant="warning">Demo Workspace</Badge>}
           </div>
           <p className="text-sm text-muted-foreground mt-0.5">
             {student.course || 'Complete your academic profile'} · {student.skills.length} skills indexed ·{' '}

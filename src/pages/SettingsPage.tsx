@@ -18,7 +18,6 @@ export function SettingsPage() {
     setHighContrast,
     lowBandwidth,
     setLowBandwidth,
-    demoMode,
   } = useApp();
 
   const [form, setForm] = useState<StudentProfile>(student);
@@ -190,18 +189,16 @@ export function SettingsPage() {
       <Card className="border-red-300 dark:border-red-900">
         <CardHeader>
           <CardTitle className="text-base text-red-700 dark:text-red-300 flex items-center gap-2">
-            <ShieldAlert className="h-4 w-4" /> Delete / Reset Personal Information
+            <ShieldAlert className="h-4 w-4" /> Reset Personal Information
           </CardTitle>
           <CardDescription>
-            {demoMode
-              ? 'Resets your local Demo Mode workspace back to initial state.'
-              : 'Clears your saved student profile, applications, roadmaps, and consent records from Supabase.'}
+            Clears your locally stored student profile, applications, roadmaps, and preferences from this browser.
           </CardDescription>
         </CardHeader>
         <CardContent>
           {!confirmClear ? (
             <Button variant="destructive" size="sm" onClick={() => setConfirmClear(true)}>
-              <Trash2 className="h-4 w-4" /> {demoMode ? 'Reset Demo Data' : 'Clear My Student Data'}
+              <Trash2 className="h-4 w-4" /> Clear My Local Data
             </Button>
           ) : (
             <div className="flex items-center gap-3">
@@ -211,9 +208,12 @@ export function SettingsPage() {
                 onClick={async () => {
                   await deleteStudentAccountData();
                   setConfirmClear(false);
+                  setForm(student);
+                  setSkillsCsv('');
+                  setDocsCsv('');
                 }}
               >
-                Confirm Delete / Reset
+                Confirm Reset Local Data
               </Button>
               <Button variant="outline" size="sm" onClick={() => setConfirmClear(false)}>
                 Cancel

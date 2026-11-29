@@ -1,20 +1,19 @@
 # Opportia (opporita.com)
 
-> **Verified Student Opportunity Platform** — Discover verified scholarships, internships, hackathons, fellowships, and mentorship programs with rule-based eligibility calculation and AI-powered preparation roadmaps.
+> **Verified Student Opportunity Platform** — A publicly accessible frontend platform connecting students with verified scholarships, internships, hackathons, and fellowships. Features deterministic eligibility calculation and AI-powered preparation roadmaps.
 
 ---
 
-## ✨ Features
+## ✨ Highlights
 
-- **Continuous Liquid Silk & Sunrise Animations:** High-performance procedural SVG wave morphing rendered with `requestAnimationFrame` and Catmull-Rom cubic Bézier splines (Apple wallpaper & luxury silk inspired).
-- **Opportunity Discovery (`/opportunities`):** Filter by education level, location, deadline window, eligibility status, and category pills (Scholarships, Internships, Hackathons, Fellowships, Mentorship).
-- **Reverse Opportunity Engine (`/reverse-engine`):** Separates fixed restrictions from learnable skill gaps and generates milestone preparation timelines before deadlines close.
-- **AI Poster Scanner (`/scanner`):** Extracts eligibility, deadlines, and opportunity requirements from student opportunity posters and PDFs using Gemini AI.
-- **Trust Checker:** Automated risk indicator analysis flagging suspicious listings with transparent signals.
-- **The Opportunity Journey (`/dashboard`):** Unified 6-milestone interactive student journey tracking onboarding, discovery, reverse analysis, skill roadmap, application prep, and final submission.
-- **Universal Search (`Cmd + K` / `Ctrl + K`):** Quick navigation across opportunities, tools, and platform pages.
-- **Dark & Light Mode:** Midnight purple theme (`#25104F`) and warm ivory theme (`#FAF8F5`) with smooth transitions.
-- **Accessibility:** Full `prefers-reduced-motion` compliance, ARIA landmarks, and keyboard navigable controls.
+- **Open Access (No Sign-In or Accounts):** Instant, unrestricted access to the dashboard, opportunity discovery, reverse eligibility engine, and roadmaps without creating an account or logging in.
+- **Client-Side & Private:** All student preferences, saved opportunities, roadmaps, and application tracking are stored locally in the browser (`localStorage`). No external databases or backend servers are required.
+- **Continuous Procedural Background Animations:** Real-time animated liquid silk ribbons on the Landing Page and an animated sunrise mountain landscape on the Opportunity Discovery page.
+- **Real Verified Opportunities:** 10 real student opportunities from official organizations (Google Summer of Code, Reliance Foundation, Smart India Hackathon, DAAD WISE, MLH Fellowship, Microsoft Imagine Cup, Harvard CS50, Adobe WIT, Tata Trusts, and MIT OCW).
+- **The Opportunity Journey:** Milestone pathway dynamically connected to actual local student activity (discovery, eligibility check, document preparation, and application tracking).
+- **Universal Search (`Cmd + K` / `Ctrl + K`):** Instant search modal across opportunities and platform tools.
+- **Dark & Light Mode:** Seamless transition between Midnight Purple (`#25104F`) and Warm Ivory (`#FAF8F5`).
+- **GitHub Pages Ready:** Configured with `HashRouter` and relative asset paths (`base: './'`) for deployment on GitHub Pages or any static web host.
 
 ---
 
@@ -23,24 +22,19 @@
 | Color | Hex | Usage |
 |---|---|---|
 | **Warm Ivory** | `#FAF8F5` | Primary background (Light mode) |
-| **Royal Indigo** | `#635BFF` | Interactive accent & focus rings |
+| **Royal Indigo** | `#635BFF` | Interactive accent & focus states |
 | **Midnight Purple** | `#25104F` | Primary text, headers & dark surfaces |
 | **Primary Purple** | `#5B21B6` | Brand highlights & category badges |
 | **Soft Lavender** | `#E9DDFB` | Secondary silk waves & badges |
 | **Pastel Blue** | `#C9D2FF` | Secondary silk wave gradients |
 | **Soft Peach** | `#FCE0D5` | Sunrise glow & warm silk accents |
-| **Ink Black** | `#15121D` | High-contrast copy |
+| **Ink Black** | `#15121D` | High-contrast typography |
 
 ---
 
 ## 🚀 Getting Started
 
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
-- npm or yarn
-
-### Installation
+### Local Development
 
 ```bash
 # Clone the repository
@@ -50,14 +44,11 @@ cd Opporita
 # Install dependencies
 npm install
 
-# Copy environment variables
-cp .env.example .env
-
-# Start development server
+# Start local development server
 npm run dev
 ```
 
-The app will be running at `http://localhost:5173/`.
+Visit `http://localhost:5173/` in your browser.
 
 ### Production Build
 
@@ -66,20 +57,22 @@ npm run build
 npm run preview
 ```
 
+The output in `dist/` is static and ready to be hosted on GitHub Pages, Vercel, Netlify, or any static hosting service.
+
 ---
 
 ## 🛠️ Tech Stack
 
 - **Framework:** React 19 + TypeScript
+- **Routing:** React Router (`HashRouter` for zero-configuration GitHub Pages compatibility)
 - **Bundler:** Vite
 - **Styling:** Tailwind CSS + Radix UI
 - **Animations:** Procedural SVG (`requestAnimationFrame`), CSS Keyframes, Framer Motion
 - **Icons:** Lucide React
-- **AI Guidance:** Google Gemini Flash
-- **Backend / Auth:** Supabase (optional / demo mode fallback included)
+- **Storage:** Browser `localStorage` (100% private, zero server footprint)
 
 ---
 
 ## 📄 License
 
-MIT License — see LICENSE for details.
+MIT License

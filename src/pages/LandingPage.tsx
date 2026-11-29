@@ -25,7 +25,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { useApp } from '@/contexts/AppContext';
 import { analyzeOpportunityEligibility } from '@/lib/engines/reverseOpportunityEngine';
-import { DEMO_OPPORTUNITIES, DEMO_STUDENT_PROFILE } from '@/data/demoData';
 import { EligibilityBadge } from '@/components/shared/StatusBadges';
 import { OpportiaLogo } from '@/components/shared/OpportiaLogo';
 import { AppleSilkBackground } from '@/components/shared/AppleSilkBackground';
@@ -68,7 +67,7 @@ const FAQS = [
 ];
 
 export function LandingPage() {
-  const { enterDemoMode, user, demoMode, darkMode, setDarkMode } = useApp();
+  const { darkMode, setDarkMode, opportunities, student } = useApp();
   const motionAllowed = useMotionAllowed();
   const navigate = useNavigate();
   const heroRef = useRef<HTMLElement>(null);
@@ -91,19 +90,17 @@ export function LandingPage() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const previewStudent = { ...DEMO_STUDENT_PROFILE, skills: previewSkills };
-  const previewOpp = DEMO_OPPORTUNITIES[0];
-  const previewAnalysis = analyzeOpportunityEligibility(previewStudent, previewOpp);
+  const previewStudent = { ...student, skills: previewSkills };
+  const previewOpp = opportunities[0];
+  const previewAnalysis = previewOpp ? analyzeOpportunityEligibility(previewStudent, previewOpp) : null;
 
   const toggleSkill = (s: string) =>
     setPreviewSkills((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
 
   const goOpps = (category?: string) => {
-    if (!user && !demoMode) enterDemoMode();
     navigate(category ? `/opportunities?category=${category}` : '/opportunities');
   };
   const goEligibility = () => {
-    if (!user && !demoMode) enterDemoMode();
     navigate('/reverse-engine');
   };
 
@@ -151,14 +148,9 @@ export function LandingPage() {
             >
               {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
-            {user || demoMode ? (
-              <Button size="sm" className="rounded-full" onClick={() => navigate('/dashboard')}>Dashboard <ArrowRight className="h-4 w-4" /></Button>
-            ) : (
-              <>
-                <Button variant="ghost" size="sm" className="rounded-full" onClick={() => navigate('/auth')}>Sign In</Button>
-                <Button size="sm" className="rounded-full" onClick={() => goOpps()}>Get Started</Button>
-              </>
-            )}
+            <Button size="sm" className="rounded-full bg-[#25104F] text-white hover:bg-[#5B21B6]" onClick={() => navigate('/dashboard')}>
+              Dashboard <ArrowRight className="h-4 w-4 ml-1" />
+            </Button>
           </div>
         </header>
       </div>
@@ -216,7 +208,7 @@ export function LandingPage() {
 
           <div className="mt-16 flex items-center justify-center gap-10 sm:gap-16 border-t border-border pt-10">
             <div className="text-center">
-              <div className="font-serif text-3xl text-foreground"><AnimatedCounter value={DEMO_OPPORTUNITIES.length} />+</div>
+              <div className="font-serif text-3xl text-foreground"><AnimatedCounter value={opportunities.length} />+</div>
               <div className="text-xs text-muted-foreground mt-1">Verified Listings</div>
             </div>
             <div className="text-center">
@@ -281,35 +273,37 @@ export function LandingPage() {
               </div>
             </div>
 
-            <div className="reveal-on-scroll bg-background border border-border rounded-xl p-6 space-y-5">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="text-xs text-muted-foreground">{previewOpp.organizationName}</div>
-                  <h3 className="font-serif text-xl text-foreground mt-0.5">{previewOpp.title}</h3>
-                </div>
-                <EligibilityBadge classification={previewAnalysis.classification} />
-              </div>
-
-              <div className="grid grid-cols-3 gap-3 text-center">
-                {[
-                  { val: `${previewAnalysis.skillMatchPercent}%`, label: 'Skill Match', color: 'text-primary' },
-                  { val: previewAnalysis.learnableSkillGaps.length, label: 'Learnable Gaps', color: 'text-foreground' },
-                  { val: `${previewAnalysis.remainingDays ?? '—'}d`, label: 'Days Left', color: 'text-foreground' },
-                ].map((m) => (
-                  <div key={m.label} className="border border-border rounded-lg p-3">
-                    <div className={`font-serif text-2xl ${m.color}`}>{m.val}</div>
-                    <div className="text-[11px] text-muted-foreground mt-0.5">{m.label}</div>
+            {previewOpp && previewAnalysis && (
+              <div className="reveal-on-scroll bg-background border border-border rounded-xl p-6 space-y-5">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="text-xs text-muted-foreground">{previewOpp.organizationName}</div>
+                    <h3 className="font-serif text-xl text-foreground mt-0.5">{previewOpp.title}</h3>
                   </div>
-                ))}
-              </div>
+                  <EligibilityBadge classification={previewAnalysis.classification} />
+                </div>
 
-              <p className="text-xs text-muted-foreground leading-relaxed">{previewAnalysis.explanation}</p>
+                <div className="grid grid-cols-3 gap-3 text-center">
+                  {[
+                    { val: `${previewAnalysis.skillMatchPercent}%`, label: 'Skill Match', color: 'text-primary' },
+                    { val: previewAnalysis.learnableSkillGaps.length, label: 'Learnable Gaps', color: 'text-foreground' },
+                    { val: `${previewAnalysis.remainingDays ?? '—'}d`, label: 'Days Left', color: 'text-foreground' },
+                  ].map((m) => (
+                    <div key={m.label} className="border border-border rounded-lg p-3">
+                      <div className={`font-serif text-2xl ${m.color}`}>{m.val}</div>
+                      <div className="text-[11px] text-muted-foreground mt-0.5">{m.label}</div>
+                    </div>
+                  ))}
+                </div>
 
-              <div className="flex items-center justify-between pt-1 border-t border-border">
-                <span className="text-[11px] text-muted-foreground">Skill match ≠ selection probability</span>
-                <Button size="sm" onClick={goEligibility}>Open Engine <ArrowRight className="h-3.5 w-3.5" /></Button>
+                <p className="text-xs text-muted-foreground leading-relaxed">{previewAnalysis.explanation}</p>
+
+                <div className="flex items-center justify-between pt-1 border-t border-border">
+                  <span className="text-[11px] text-muted-foreground">Skill match ≠ selection probability</span>
+                  <Button size="sm" onClick={goEligibility}>Open Engine <ArrowRight className="h-3.5 w-3.5" /></Button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
