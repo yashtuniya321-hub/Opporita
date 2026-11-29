@@ -1,0 +1,1 @@
+{"root":["./vite.config.ts","./api/health.ts","./api/_lib/gemini.ts","./api/_lib/ratelimit.ts","./api/_lib/supabaseadmin.ts","./api/_lib/types.ts","./api/_lib/validation.ts","./api/admin/action.ts","./api/ai/chat.ts","./api/ai/resume.ts","./api/ai/roadmap.ts","./api/ai/scan.ts"],"version":"5.9.3"}
