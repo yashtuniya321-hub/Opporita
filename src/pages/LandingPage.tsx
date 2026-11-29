@@ -67,7 +67,7 @@ const FAQS = [
 ];
 
 export function LandingPage() {
-  const { darkMode, setDarkMode, opportunities, student } = useApp();
+  const { darkMode, setDarkMode, opportunities, student, authUser } = useApp();
   const motionAllowed = useMotionAllowed();
   const navigate = useNavigate();
   const heroRef = useRef<HTMLElement>(null);
@@ -148,9 +148,29 @@ export function LandingPage() {
             >
               {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
-            <Button size="sm" className="rounded-full bg-[#25104F] text-white hover:bg-[#5B21B6]" onClick={() => navigate('/dashboard')}>
-              Dashboard <ArrowRight className="h-4 w-4 ml-1" />
-            </Button>
+            {authUser ? (
+              <Button size="sm" className="rounded-full bg-[#5B21B6] text-white hover:bg-[#4C1D95]" onClick={() => navigate('/dashboard')}>
+                Dashboard <ArrowRight className="h-4 w-4 ml-1" />
+              </Button>
+            ) : (
+              <>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="rounded-full border-[#5B21B6]/45 text-foreground hover:border-[#5B21B6] hover:bg-[#5B21B6]/10 dark:border-[#A78BFA]/45 dark:hover:border-[#A78BFA] dark:hover:bg-[#A78BFA]/10"
+                  onClick={() => navigate('/auth?mode=login')}
+                >
+                  Login
+                </Button>
+                <Button
+                  size="sm"
+                  className="rounded-full bg-[#5B21B6] text-white hover:bg-[#4C1D95] shadow-sm shadow-[#5B21B6]/25"
+                  onClick={() => navigate('/auth?mode=signup')}
+                >
+                  Sign Up
+                </Button>
+              </>
+            )}
           </div>
         </header>
       </div>

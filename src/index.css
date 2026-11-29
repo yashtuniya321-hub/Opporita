@@ -351,6 +351,85 @@
 }
 /* ─────────────────────────────────────────────────────────────────────────── */
 
+/* ── Auth Glassmorphism Animated Border ─────────────────────────────────── */
+@keyframes auth-border-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.auth-glow-border {
+  background: linear-gradient(
+    125deg,
+    rgba(139, 92, 246, 0.55),
+    rgba(233, 221, 251, 0.45),
+    rgba(91, 33, 182, 0.65),
+    rgba(167, 139, 250, 0.4)
+  );
+  background-size: 260% 260%;
+  animation: auth-border-flow 9s ease infinite;
+}
+
+/* ── Post-Registration Welcome Sequence Animations ──────────────────────── */
+@keyframes welcome-breathe {
+  0%, 100% { transform: scale(0.96); opacity: 0.55; }
+  50% { transform: scale(1.06); opacity: 0.85; }
+}
+
+.welcome-breathe-glow {
+  animation: welcome-breathe 18s ease-in-out infinite;
+}
+
+@keyframes welcome-reflection-sweep {
+  0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  20% { opacity: 0.22; }
+  50% { transform: translateX(180%) skewX(-18deg); opacity: 0; }
+  100% { transform: translateX(180%) skewX(-18deg); opacity: 0; }
+}
+
+.welcome-light-reflection {
+  animation: welcome-reflection-sweep 20s ease-in-out infinite;
+}
+
+@keyframes welcome-check-draw {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+
+.welcome-checkmark-draw {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: welcome-check-draw 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes welcome-door-swing {
+  0% { transform: perspective(240px) rotateY(0deg); }
+  100% { transform: perspective(240px) rotateY(-58deg); }
+}
+
+.welcome-door-leaf {
+  transform-origin: 15px 22px;
+  animation: welcome-door-swing 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes welcome-confetti-burst {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.4);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx, 0px), var(--ty, -60px), 0) rotate(var(--rot, 180deg)) scale(1);
+    opacity: 0;
+  }
+}
+
+.welcome-confetti-piece {
+  animation: welcome-confetti-burst 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 /* Low-bandwidth / Lite Mode & Reduced Motion */
 .low-bandwidth *,
 .low-bandwidth *::before,

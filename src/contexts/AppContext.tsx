@@ -7,6 +7,14 @@ import {
   recalculateRoadmapSchedule,
 } from '@/lib/engines/reverseOpportunityEngine';
 import { generateId } from '@/lib/utils';
+import {
+  getStoredAuthUser,
+  isGuestSessionActive,
+  loginLocalAccount,
+  logoutLocalAccount,
+  registerLocalAccount,
+  type LocalAuthUser,
+} from '@/lib/localAuth';
 import type {
   AppRole,
   ApplicationChecklistItem,
@@ -199,6 +207,10 @@ interface AppContextValue {
   adminResolveReport: (reportId: string, status: 'resolved' | 'dismissed', notes: string) => Promise<void>;
 
   // Auth / session actions
+  authUser: LocalAuthUser | null;
+  isGuestSession: boolean;
+  loginAccount: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
+  signUpAccount: (fullName: string, email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
   signOut: () => Promise<void>;
 
   // Toasts
@@ -211,6 +223,7 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [persisted, setPersisted] = useState<LocalPersistedState>(loadLocalState);
+  const [authUser, setAuthUser] = useState<LocalAuthUser | null>(getStoredAuthUser);
 
   // UI / Theme preferences
   const [language, setLanguageState] = useState<SupportedLanguage>(() => {
@@ -612,8 +625,67 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
+  const loginAccount = useCallback(
+    async (email: string, password: string) => {
+      const res = await loginLocalAccount(email, password);
+      if (res.error || !res.user) {
+        return { ok: false, error: res.error || 'Unable to log in.' };
+      }
+      setAuthUser(res.user);
+      setPersisted((prev) => {
+        const isDifferentUser = prev.student.userId !== res.user!.id;
+        return {
+          ...prev,
+          student: {
+            ...prev.student,
+            userId: res.user!.id,
+            fullName: isDifferentUser ? res.user!.fullName : prev.student.fullName || res.user!.fullName,
+            email: res.user!.email,
+          },
+          resume: {
+            ...prev.resume,
+            fullName: isDifferentUser ? res.user!.fullName : prev.resume.fullName || res.user!.fullName,
+            email: isDifferentUser ? res.user!.email : prev.resume.email || res.user!.email,
+          },
+        };
+      });
+      pushToast({ title: `Welcome back, ${res.user.fullName}`, description: 'Signed in with your browser-local account.' });
+      return { ok: true };
+    },
+    [pushToast]
+  );
+
+  const signUpAccount = useCallback(
+    async (fullName: string, email: string, password: string) => {
+      const res = await registerLocalAccount(fullName, email, password);
+      if (res.error || !res.user) {
+        return { ok: false, error: res.error || 'Unable to create account.' };
+      }
+      setAuthUser(res.user);
+      setPersisted((prev) => ({
+        ...prev,
+        student: {
+          ...prev.student,
+          userId: res.user!.id,
+          fullName: res.user!.fullName,
+          email: res.user!.email,
+        },
+        resume: {
+          ...prev.resume,
+          fullName: prev.resume.fullName || res.user!.fullName,
+          email: prev.resume.email || res.user!.email,
+        },
+      }));
+      pushToast({ title: 'Account created', description: `Welcome to Opportia, ${res.user.fullName}!` });
+      return { ok: true };
+    },
+    [pushToast]
+  );
+
   const signOut = useCallback(async () => {
-    pushToast({ title: 'Session Cleared', description: 'Your local preferences and bookmarks are preserved in your browser.' });
+    logoutLocalAccount();
+    setAuthUser(null);
+    pushToast({ title: 'Logged out', description: 'Your local preferences and bookmarks remain saved in this browser.' });
   }, [pushToast]);
 
   const resetDemoState = useCallback(() => {
@@ -681,6 +753,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     adminVerifyMentor,
     adminResolveReport,
 
+    authUser,
+    isGuestSession: !authUser && isGuestSessionActive(),
+    loginAccount,
+    signUpAccount,
     signOut,
     toasts,
     pushToast,

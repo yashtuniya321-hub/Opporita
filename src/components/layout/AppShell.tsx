@@ -11,6 +11,7 @@ import {
   HeartHandshake,
   KanbanSquare,
   LayoutDashboard,
+  LogOut,
   Menu,
   Moon,
   PanelLeftClose,
@@ -35,6 +36,8 @@ import type { SupportedLanguage } from '@/types/domain';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const {
+    authUser,
+    signOut,
     language,
     setLanguage,
     darkMode,
@@ -332,6 +335,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </div>
                 )}
               </div>
+
+              {authUser && (
+                <button
+                  type="button"
+                  title={`Log out (${authUser.email})`}
+                  aria-label="Log out"
+                  onClick={async () => {
+                    await signOut();
+                    navigate('/');
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Log out</span>
+                </button>
+              )}
             </div>
           </header>
 
